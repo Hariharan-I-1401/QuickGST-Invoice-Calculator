@@ -61,6 +61,7 @@ const DigitalLoomBackground: React.FC<DigitalLoomBackgroundProps> = ({
       }
 
       draw() {
+        if (!ctx) return;
         const startX = Math.max(this.x - 200, 0);
         ctx.beginPath();
         ctx.moveTo(
@@ -80,6 +81,7 @@ const DigitalLoomBackground: React.FC<DigitalLoomBackgroundProps> = ({
     }
 
     const setup = () => {
+      if (!ctx) return;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width;
@@ -92,6 +94,7 @@ const DigitalLoomBackground: React.FC<DigitalLoomBackgroundProps> = ({
     };
 
     const animate = () => {
+      if (!ctx) return;
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = fadeColor;
       ctx.fillRect(0, 0, width, height);
